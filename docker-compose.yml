@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  aegis-daemon:
+    build: ./services/daemon
+    privileged: true
+    network_mode: "host"
+    environment:
+      - RUST_LOG=info
+      - XDP_INTERFACE=eth0
+      - RINGBUF_CAPACITY=65536
+
+  k8s-policy-sync:
+    build: ./services/policy-controller
+    environment:
+      - GRPC_PORT=9090
